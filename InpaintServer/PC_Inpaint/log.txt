@@ -1,0 +1,138 @@
+This OpenXR runtime doesn't support XR_FB_spatial_entity. The XRAnchorSubsystem won't be created, and <b>Meta Quest: Anchors</b> will be disabled.
+UnityEngine.XR.Management.XRGeneralSettings:AttemptInitializeXRSDKOnLoad () (at ./Library/PackageCache/com.unity.xr.management@3126858600e6/Runtime/XRGeneralSettings.cs:148)
+
+This OpenXR runtime doesn't support XR_META_boundary_visibility. <b>Meta Quest: Boundary Visibility</b> will be disabled.
+UnityEngine.XR.Management.XRGeneralSettings:AttemptInitializeXRSDKOnLoad () (at ./Library/PackageCache/com.unity.xr.management@3126858600e6/Runtime/XRGeneralSettings.cs:148)
+
+This OpenXR runtime doesn't support XR_FB_spatial_entity. The MetaOpenXRBoundingBoxSubsystem won't be created, and <b>Meta Quest: Bounding Boxes</b> will be disabled.
+UnityEngine.XR.Management.XRGeneralSettings:AttemptInitializeXRSDKOnLoad () (at ./Library/PackageCache/com.unity.xr.management@3126858600e6/Runtime/XRGeneralSettings.cs:148)
+
+This OpenXR runtime doesn't support XR_FB_passthrough. The XRCameraSubsystem won't be created, and <b>Meta Quest: Camera (Passthrough)</b> will be disabled.
+UnityEngine.XR.Management.XRGeneralSettings:AttemptInitializeXRSDKOnLoad () (at ./Library/PackageCache/com.unity.xr.management@3126858600e6/Runtime/XRGeneralSettings.cs:148)
+
+This OpenXR runtime doesn't support XR_FB_spatial_entity. The MetaOpenXRBoundingBoxSubsystem won't be created, and <b>Meta Quest: Meshing</b> will be disabled.
+UnityEngine.XR.Management.XRGeneralSettings:AttemptInitializeXRSDKOnLoad () (at ./Library/PackageCache/com.unity.xr.management@3126858600e6/Runtime/XRGeneralSettings.cs:148)
+
+This OpenXR runtime doesn't support XR_META_environment_depth. The XROcclusionSubsystem won't be created, and <b>Meta Quest: Occlusion</b> will be disabled.
+UnityEngine.XR.Management.XRGeneralSettings:AttemptInitializeXRSDKOnLoad () (at ./Library/PackageCache/com.unity.xr.management@3126858600e6/Runtime/XRGeneralSettings.cs:148)
+
+This OpenXR runtime doesn't support XR_FB_spatial_entity. The MetaOpenXRPlaneSubsystem won't be created, and <b>Meta Quest: Planes</b> will be disabled.
+UnityEngine.XR.Management.XRGeneralSettings:AttemptInitializeXRSDKOnLoad () (at ./Library/PackageCache/com.unity.xr.management@3126858600e6/Runtime/XRGeneralSettings.cs:148)
+
+Applying Acoustic Propagation Settings: [acoustic model = Automatic], [diffraction = True], 
+UnityEngine.Debug:Log (object)
+MetaXRAcousticSettings:ApplyAllSettings () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAcousticSettings.cs:102)
+MetaXRAcousticSettings:OnBeforeSceneLoadRuntimeMethod () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAcousticSettings.cs:38)
+
+Meta XR Audio Native Interface initialized with Unity plugin
+UnityEngine.Debug:Log (object)
+MetaXRAcousticNativeInterface:FindInterface () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAcousticNativeInterface.cs:294)
+MetaXRAcousticNativeInterface:get_Interface () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAcousticNativeInterface.cs:246)
+MetaXRAcousticSettings:ApplyAllSettings () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAcousticSettings.cs:105)
+MetaXRAcousticSettings:OnBeforeSceneLoadRuntimeMethod () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAcousticSettings.cs:38)
+
+Setting spatial voice limit: 64
+UnityEngine.Debug:Log (object)
+MetaXRAudioSource:OnBeforeSceneLoadRuntimeMethod () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAudioSource.cs:51)
+
+WebCamTextureManager.Awake() was called
+UnityEngine.Debug:Log (object)
+PassthroughCameraSamples.PassthroughCameraDebugger:DebugMessage (UnityEngine.LogType,string) (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/PassthroughCameraDebugger.cs:40)
+PassthroughCameraSamples.WebCamTextureManager:Awake () (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/WebCamTextureManager.cs:30)
+
+PCA: All camera permissions granted.
+UnityEngine.Debug:Log (object)
+PassthroughCameraSamples.PassthroughCameraDebugger:DebugMessage (UnityEngine.LogType,string) (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/PassthroughCameraDebugger.cs:40)
+PassthroughCameraSamples.PassthroughCameraPermissions:AskCameraPermissions () (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/PassthroughCameraPermissions.cs:47)
+PassthroughCameraSamples.WebCamTextureManager:Awake () (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/WebCamTextureManager.cs:34)
+
+PCA: OnEnable() was called
+UnityEngine.Debug:Log (object)
+PassthroughCameraSamples.PassthroughCameraDebugger:DebugMessage (UnityEngine.LogType,string) (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/PassthroughCameraDebugger.cs:40)
+PassthroughCameraSamples.WebCamTextureManager:OnEnable () (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/WebCamTextureManager.cs:40)
+
+PCA: Passthrough Camera functionality is not supported by the current device. Disabling WebCamTextureManager object
+UnityEngine.Debug:Log (object)
+PassthroughCameraSamples.PassthroughCameraDebugger:DebugMessage (UnityEngine.LogType,string) (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/PassthroughCameraDebugger.cs:40)
+PassthroughCameraSamples.WebCamTextureManager:OnEnable () (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/WebCamTextureManager.cs:43)
+
+PCA: OnDisable() was called
+UnityEngine.Debug:Log (object)
+PassthroughCameraSamples.PassthroughCameraDebugger:DebugMessage (UnityEngine.LogType,string) (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/PassthroughCameraDebugger.cs:40)
+PassthroughCameraSamples.WebCamTextureManager:OnDisable () (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/WebCamTextureManager.cs:63)
+UnityEngine.Behaviour:set_enabled (bool)
+PassthroughCameraSamples.WebCamTextureManager:OnEnable () (at Assets/Samples/PassthroughCameraApiSamples/PassthroughCamera/Scripts/WebCamTextureManager.cs:45)
+
+PassthroughFrameReceiver: Awake() called, LogDebug=False
+UnityEngine.Debug:Log (object)
+PassthroughFrameReceiver:Awake () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameReceiver.cs:30)
+
+PassthroughFrameSender: Awake() called, LogDebug=True
+UnityEngine.Debug:Log (object)
+PassthroughFrameSender:Awake () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:41)
+
+PassthroughFrameSender: WebCamTextureManager=True, Receiver=True
+UnityEngine.Debug:Log (object)
+PassthroughFrameSender:Awake () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:56)
+
+PassthroughFrameSender: Target=127.0.0.1:5566, Interval=0.1s
+UnityEngine.Debug:Log (object)
+PassthroughFrameSender:Awake () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:57)
+
+PassthroughFrameSender: OnEnable() called
+UnityEngine.Debug:Log (object)
+PassthroughFrameSender:OnEnable () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:63)
+
+PassthroughFrameSender: SendLoop started
+UnityEngine.Debug:Log (object)
+PassthroughFrameSender:OnEnable () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:69)
+
+[OVRManager] OnApplicationPause(false)
+UnityEngine.Debug:Log (object)
+OVRManager:OnApplicationPause (bool) (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRManager.cs:3448)
+
+[OVRManager] OnApplicationFocus(true)
+UnityEngine.Debug:Log (object)
+OVRManager:OnApplicationFocus (bool) (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRManager.cs:3456)
+
+No Meta XR Audio Room found, setting default room
+UnityEngine.Debug:Log (object)
+MetaXRAudioRoomAcousticProperties:CheckSceneHasRoom () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAudioRoomAcousticProperties.cs:161)
+
+Meta XR Audio Native Interface initialized with Unity plugin
+UnityEngine.Debug:Log (object)
+MetaXRAudioNativeInterface:FindInterface () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAudioNativeInterface.cs:107)
+MetaXRAudioNativeInterface:get_Interface () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAudioNativeInterface.cs:81)
+MetaXRAudioRoomAcousticProperties:Update () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAudioRoomAcousticProperties.cs:183)
+MetaXRAudioRoomAcousticProperties:CheckSceneHasRoom () (at ./Library/PackageCache/com.meta.xr.sdk.audio@d6c880704c3e/Runtime/scripts/MetaXRAudioRoomAcousticProperties.cs:164)
+
+PassthroughFrameSender: connected to 127.0.0.1:5566
+UnityEngine.Debug:Log (object)
+PassthroughFrameSender/<ConnectRoutine>d__20:MoveNext () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:231)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+PassthroughFrameSender: WebCamTexture is null
+UnityEngine.Debug:LogWarning (object)
+PassthroughFrameSender:TryCaptureFrame (byte[]&) (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:174)
+PassthroughFrameSender/<SendLoop>d__18:MoveNext () (at Assets/HMD_Inpaint/Scripts/PassthroughFrameSender.cs:102)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+Unable to process a controller whose SampleRateHz is 0 now.
+UnityEngine.Debug:Log (object)
+OVRHaptics/OVRHapticsOutput:Process () (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRHaptics.cs:176)
+OVRHaptics:Process () (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRHaptics.cs:393)
+OVRManager:LateUpdate () (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRManager.cs:3387)
+
+[OVRManager] OnApplicationFocus(false)
+UnityEngine.Debug:Log (object)
+OVRManager:OnApplicationFocus (bool) (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRManager.cs:3460)
+UnityEditor.HostView:OnLostFocus ()
+
+[OVRManager] OnApplicationQuit
+UnityEngine.Debug:Log (object)
+OVRManager:OnApplicationQuit () (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRManager.cs:3466)
+
+[OVRManager] OnDestroy
+UnityEngine.Debug:Log (object)
+OVRManager:OnDestroy () (at ./Library/PackageCache/com.meta.xr.sdk.core@8e7305f79034/Scripts/OVRManager.cs:3433)
+
