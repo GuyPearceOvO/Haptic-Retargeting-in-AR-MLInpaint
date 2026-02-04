@@ -22,12 +22,14 @@ Virtual and physical interactions are aligned while the user's real hand is remo
 - [Project structure](#project-structure)
 - [Architecture](#architecture)
 - [Requirements](#requirements)
-- [Installation (Unity)](#installation-unity)
-- [Server (legacy, non-docker)](#server-legacy-non-docker)
-- [Quick start (TBD)](#quick-start-tbd)
-- [Experiment procedure](#experiment-procedure)
+- [Getting Started](#getting-started)
+  - [1. Clone Repository](#1-clone-repository)
+  - [2. Download Model Weights](#2-download-model-weights)
+  - [3. Setup Inpainting Server](#3-setup-inpainting-server)
+  - [4. Setup Unity Project](#4-setup-unity-project)
+- [Server Setup (Docker)](#server-setup-docker)
+- [Experiment Procedure](#experiment-procedure)
 - [Notes](#notes)
-- [License](#license)
 
 ## Project structure
 ```
@@ -60,30 +62,147 @@ HapticRetargeting-MLInpaint/
 - Meta XR SDK, Ultraleap Tracking, OpenVR/SteamVR (Unity packages already referenced)
 - Python environment for the inpainting server (conda recommended)
 
-## Installation (Unity)
-1. Install Unity `6000.2.10f1`.
-2. Open the project root in Unity Hub.
-3. Let Unity resolve packages from `Packages/manifest.json`.
+## Getting Started
 
-> Note: Some Unity packages are fetched from Git URLs. Ensure your environment can access them.
+Follow these steps to run the project after cloning from GitHub.
 
-## Server (legacy, non-docker)
-**Temporary reference. This will be replaced by a Docker workflow.**  
-Original command comes from `EXPERIMENT_PROCEDURE.md` and is provided here for convenience.
+### 1. Clone Repository
 
 ```bash
-conda activate rtm_inpaint
-
-cd InpaintServer/RTMDet_Realtime
-
-python tcp_inpaint_server_subprocess.py \
-  --engine ../PC_Inpaint/weights/rtmdet-ins_s_arm_only_backbone.engine \
-  --config ../PC_Inpaint/config/rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800.py \
-  --weights ../PC_Inpaint/weights/rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/best_coco_segm_mAP_epoch_10.pth \
-  --host 127.0.0.1 --port 5566 \
-  --inference-width 384 --inference-height 288 --warmup
+git clone https://github.com/[your-username]/HapticRetargeting-MLInpaint.git
+cd HapticRetargeting-MLInpaint
 ```
 
-## Quick start (TBD)
-The quick-start guide will be updated after the server is packaged as Docker.
+### 2. Download Model Weights
+
+**Model weights are not included in the repository due to large file size.**
+
+Download the following files and place them in `InpaintServer/PC_Inpaint/weights/`:
+
+| File | Size | Description |
+|------|------|-------------|
+| `rtmdet-ins_s_arm_only_backbone.engine` | ~50-200 MB | TensorRT engine for inference |
+| `rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/best_coco_segm_mAP_epoch_10.pth` | ~50-100 MB | PyTorch checkpoint |
+
+**Download Links:**
+- 🔗 [Google Drive](https://drive.google.com/file/d/1iqHqE16JbMMSJXCXqMY13ObyCbBERY5S/view?usp=drive_link) - Download `model_weights.zip` (92.92 MB)
+
+**Expected directory structure after download:**
+```
+InpaintServer/PC_Inpaint/weights/
+├─ rtmdet-ins_s_arm_only_backbone.engine
+└─ rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/
+   └─ best_coco_segm_mAP_epoch_10.pth
+```
+
+### 3. Setup Inpainting Server
+
+**Option A: Docker (Recommended)**
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop) with NVIDIA GPU support
+2. Build the Docker image:
+   ```bash
+   docker build -t rtmdet-inpaint-server:latest -f InpaintServer/docker/Dockerfile .
+   ```
+3. Run the server:
+   ```bash
+   # Windows PowerShell
+   docker run --gpus all `
+     -p 5566:5566 `
+     -v "${PWD}\InpaintServer\PC_Inpaint\weights:/models" `
+     --name inpaint-server `
+     rtmdet-inpaint-server:latest
+
+   # Linux/Mac
+   docker run --gpus all \
+     -p 5566:5566 \
+     -v "$(pwd)/InpaintServer/PC_Inpaint/weights:/models" \
+     --name inpaint-server \
+     rtmdet-inpaint-server:latest
+   ```
+
+### 4. Setup Unity Project
+
+1. Install Unity **6000.2.10f1** from [Unity Hub](https://unity.com/download)
+2. Open the project root in Unity Hub
+3. Let Unity resolve packages from `Packages/manifest.json`
+4. Open scene from `Assets/HMD_Inpaint/Scenes/`
+5. Configure XR headset and trackers in SteamVR
+6. Press Play to start
+
+> **Note**: Some Unity packages are fetched from Git URLs. Ensure your environment can access them.
+
+## Server Setup (Docker)
+
+### Prerequisites
+- Docker with NVIDIA GPU support ([nvidia-docker](https://github.com/NVIDIA/nvidia-docker))
+- Model weights prepared in `InpaintServer/PC_Inpaint/weights/`:
+  - `rtmdet-ins_s_arm_only_backbone.engine` (TensorRT engine)
+  - `rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/best_coco_segm_mAP_epoch_10.pth`
+
+### Build Docker Image
+```bash
+# From project root
+docker build -t rtmdet-inpaint-server:latest -f InpaintServer/docker/Dockerfile .
+```
+
+### Run Server Container
+```bash
+docker run --gpus all \
+  -p 5566:5566 \
+  -v "$(pwd)/InpaintServer/PC_Inpaint/weights:/models" \
+  --name inpaint-server \
+  rtmdet-inpaint-server:latest
+```
+
+**Parameters:**
+- `--gpus all`: Enable GPU access for TensorRT inference
+- `-p 5566:5566`: Map container port to host (Unity connects to `localhost:5566`)
+- `-v`: Mount local weights directory to `/models` in container
+- `--name`: Container name for easy management
+
+**Container Management:**
+```bash
+# Stop server
+docker stop inpaint-server
+
+# Start existing container
+docker start inpaint-server
+
+# View logs
+docker logs -f inpaint-server
+
+# Remove container
+docker rm inpaint-server
+```
+
+
+## Experiment Procedure
+
+For detailed experiment protocol, questionnaires, and data collection procedures, see:
+- 📄 [EXPERIMENT_PROCEDURE.md](EXPERIMENT_PROCEDURE.md)
+
+## Notes
+
+- **Model Weights**: Not included in Git repository. Download separately (see [Getting Started](#getting-started))
+- **Docker Image**: Build locally or pull from Docker Hub (if published)
+- **Hardware Requirements**: NVIDIA GPU required for TensorRT inference
+- **Unity Version**: Must use exactly `6000.2.10f1` for package compatibility
+
+## Citation
+
+If you use this project in your research, please cite:
+
+```bibtex
+@mastersthesis{yourname2026haptic,
+  title={Haptic Retargeting in AR with ML-based Inpainting},
+  author={Your Name},
+  year={2026},
+  school={Your University}
+}
+```
+
+## License
+
+This project is for academic research purposes.
 

@@ -55,5 +55,43 @@ Thumbs.db
 *.so
 *.dSYM/
 
-# Local server workspace
-InpaintServer/
+# Docker deployment files (large files not suitable for Git)
+docker-deployment/
+*.tar
+*.tar.gz
+model_weights.zip
+
+# InpaintServer - Model weights and large files
+InpaintServer/PC_Inpaint/weights/*.engine
+InpaintServer/PC_Inpaint/weights/*.pth
+InpaintServer/PC_Inpaint/weights/*.onnx
+InpaintServer/PC_Inpaint/weights/**/*.pth
+InpaintServer/PC_Inpaint/weights/**/*.engine
+InpaintServer/PC_Inpaint/weights/**/*.onnx
+
+# InpaintServer - Training outputs and work directories
+InpaintServer/PC_Inpaint/work_dirs/
+InpaintServer/PC_Inpaint/weights/*/vis_data/
+InpaintServer/PC_Inpaint/weights/*/*.log
+InpaintServer/PC_Inpaint/weights/*/*.json
+
+# InpaintServer - Exclude mmdetection configs (use base configs only)
+InpaintServer/docker/configs/
+
+# Python cache
+InpaintServer/**/__pycache__/
+InpaintServer/**/*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+ENV/
+
+# Scripts (not needed in repo)
+export-docker-image.ps1
+import-docker-image.ps1
+
+
+
