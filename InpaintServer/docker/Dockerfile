@@ -45,8 +45,6 @@ COPY InpaintServer/RTMDet_Realtime/tcp_inpaint_server_subprocess.py /app/RTMDet_
 COPY InpaintServer/PC_Inpaint/rtmdet_inpainter_subprocess.py /app/PC_Inpaint/
 COPY InpaintServer/PC_Inpaint/trt_subprocess_worker.py /app/PC_Inpaint/
 COPY InpaintServer/docker/config/rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800_docker.py /app/PC_Inpaint/config/
-COPY InpaintServer/docker/config/base/rtmdet-ins_s_8xb32-300e_coco.py /app/PC_Inpaint/config/base/
-COPY InpaintServer/docker/config/base/rtmdet-ins_l_8xb32-300e_coco.py /app/PC_Inpaint/config/base/
 
 ENV PYTHONPATH=/app/PC_Inpaint
 

@@ -1,208 +1,109 @@
 # HapticRetargeting-MLInpaint
 
-![Unity](https://img.shields.io/badge/Unity-6000.2.10f1-black?logo=unity)
-![XR](https://img.shields.io/badge/XR-Meta%20Quest%203-1f6feb)
-![Tracking](https://img.shields.io/badge/Tracking-Ultraleap%20IR170-6f42c1)
-![Server](https://img.shields.io/badge/Server-RTMDet%20%2B%20OpenCV-0e8a16)
+## Overview
+
+This research realizes **1-to-N haptic feedback in Augmented Reality** — enabling users to perceive multiple distinct virtual objects using only a single physical prop, through **Haptic Retargeting**. A deep learning-based hand detection model (RTMDet) combined with real-time image inpainting seamlessly removes the user's real hand from the camera feed, creating the illusion of touching different virtual objects with one physical object.
+
+**Keywords:** `Augmented Reality` · `Deep Learning` · `Image Processing`
 
 ---
 
-## Overview
-This repository contains a Unity-based research system that combines **haptic retargeting** and **real-time inpainting**.  
-Virtual and physical interactions are aligned while the user's real hand is removed from camera imagery using an RTMDet-based server, enabling controlled perception studies.
+## System Requirements
 
-## Highlights
-- Haptic retargeting toolkit for redirecting hand interactions to virtual targets.
-- Real-time inpainting pipeline (RTMDet + OpenCV) via a local TCP server.
-- System A / System B data capture and performance logging for experiments.
-- Calibration tooling for tracker and hand alignment.
-- Full experiment protocol and questionnaires in `EXPERIMENT_PROCEDURE.md`.
+| Item | Requirement |
+|------|-------------|
+| OS | Windows 10/11 |
+| GPU | NVIDIA GPU (required for TensorRT inference) |
+| GPU Driver | Latest NVIDIA driver |
+| Software | Docker Desktop, Unity Hub |
+| Unity Version | **6000.2.10f1** (must match exactly) |
+| Hardware | Meta Quest 3, Ultraleap Stereo IR170, VIVE Tracker 3.0 + Tracker 2018 |
 
-## Table of contents
-- [Project structure](#project-structure)
-- [Architecture](#architecture)
-- [Requirements](#requirements)
-- [Getting Started](#getting-started)
-  - [1. Clone Repository](#1-clone-repository)
-  - [2. Download Model Weights](#2-download-model-weights)
-  - [3. Setup Inpainting Server](#3-setup-inpainting-server)
-  - [4. Setup Unity Project](#4-setup-unity-project)
-- [Server Setup (Docker)](#server-setup-docker)
-- [Experiment Procedure](#experiment-procedure)
-- [Notes](#notes)
+---
 
-## Project structure
+## Project Structure
+
 ```
-HapticRetargeting-MLInpaint/
-├─ Assets/
-│  ├─ HMD_Inpaint/                # Core Unity scripts, prefabs, scenes
-│  ├─ Samples/Masked Retargeting/ # Inpainting baseline (System A)
-│  └─ SteamVR/                    # SteamVR SDK content
-├─ InpaintServer/
-│  ├─ RTMDet_Realtime/            # TCP inpainting servers
-│  └─ PC_Inpaint/                 # RTMDet models, TRT/ONNX utilities
-├─ ProjectSettings/               # Unity project settings
-├─ Packages/                      # Unity package manifest
-├─ EXPERIMENT_PROCEDURE.md        # Full experiment protocol (CN/JP/EN)
-└─ Digest.pdf                     # Project digest/summary
+Haptic-Retargeting-in-AR-MLInpaint/
+├── Assets/
+│   ├── HMD_Inpaint/                # Core Unity scripts, prefabs, scenes
+│   └── Samples/Masked Retargeting/ # Inpainting baseline (System A)
+├── InpaintServer/
+│   ├── RTMDet_Realtime/            # TCP inpainting server
+│   ├── PC_Inpaint/                 # RTMDet models, TRT/ONNX utilities
+│   └── docker/                     # Dockerfile and build configs
+├── ProjectSettings/
+├── Packages/
+└── EXPERIMENT_PROCEDURE.md
 ```
 
-## Architecture
-- **Unity Client**: XR app, redirection logic, capture/logging utilities.
-- **Python Server**: RTMDet-based segmentation + OpenCV inpainting over TCP.
+> [!IMPORTANT]
+> The `docker-deployment/` package (Docker image + model weights, ~11.5 GB total) is **not included in this repository** due to file size limits.  
+> **Download it separately from Google Drive (see below).**
 
-## Requirements
-**Hardware**
-- Meta Quest 3 (or compatible XR headset)
-- Ultraleap Stereo IR170
-- VIVE Tracker 3.0 + Tracker 2018 (for hand/cube tracking)
-
-**Software**
-- Unity **6000.2.10f1** (see `ProjectSettings/ProjectVersion.txt`)
-- Meta XR SDK, Ultraleap Tracking, OpenVR/SteamVR (Unity packages already referenced)
-- Python environment for the inpainting server (conda recommended)
+---
 
 ## Getting Started
 
-Follow these steps to run the project after cloning from GitHub.
+### Step 1: Download the Docker Deployment Package
 
-### 1. Clone Repository
+Download the `docker-deployment` folder from Google Drive:
 
-```bash
-git clone https://github.com/[your-username]/HapticRetargeting-MLInpaint.git
-cd HapticRetargeting-MLInpaint
+🔗 **[Download docker-deployment (Google Drive)](https://drive.google.com/drive/folders/1T13ABNDzLlyXBQOBIEMQKw_R138t4xIz?usp=drive_link)**  
+*(Contact [guypearce1015@gmail.com](mailto:guypearce1015@gmail.com) for access if the link is restricted)*
+
+The package contains:
+```
+docker-deployment/
+├── inpaint-server.tar          # Docker image (~11 GB)
+├── weights/                    # Model weights (~575 MB)
+│   ├── rtmdet-ins_s_arm_only_backbone.engine
+│   └── rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/
+│       └── best_coco_segm_mAP_epoch_10.pth
+└── README.md
 ```
 
-### 2. Download Model Weights
+### Step 2: Install Docker Desktop
 
-**Model weights are not included in the repository due to large file size.**
+1. Download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+2. Launch it and wait for the green **Engine running** status in the bottom-left
 
-Download the following files and place them in `InpaintServer/PC_Inpaint/weights/`:
+> [!IMPORTANT]
+> Docker Desktop requires WSL2 backend (enabled by default during installation).
 
-| File | Size | Description |
-|------|------|-------------|
-| `rtmdet-ins_s_arm_only_backbone.engine` | ~50-200 MB | TensorRT engine for inference |
-| `rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/best_coco_segm_mAP_epoch_10.pth` | ~50-100 MB | PyTorch checkpoint |
+### Step 3: Import and Start the Inpaint Server
 
-**Download Links:**
-- 🔗 [Google Drive](https://drive.google.com/file/d/1iqHqE16JbMMSJXCXqMY13ObyCbBERY5S/view?usp=drive_link) - Download `model_weights.zip` (92.92 MB)
+**Make sure Docker Desktop is running**, then open PowerShell inside the `docker-deployment` folder:
 
-**Expected directory structure after download:**
-```
-InpaintServer/PC_Inpaint/weights/
-├─ rtmdet-ins_s_arm_only_backbone.engine
-└─ rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/
-   └─ best_coco_segm_mAP_epoch_10.pth
-```
+```powershell
+# Import the Docker image (takes 5–15 minutes, no progress bar is normal)
+docker load -i inpaint-server.tar
 
-### 3. Setup Inpainting Server
-
-**Option A: Docker (Recommended)**
-
-1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop) with NVIDIA GPU support
-2. Build the Docker image:
-   ```bash
-   docker build -t rtmdet-inpaint-server:latest -f InpaintServer/docker/Dockerfile .
-   ```
-3. Run the server:
-   ```bash
-   # Windows PowerShell
-   docker run --gpus all `
-     -p 5566:5566 `
-     -v "${PWD}\InpaintServer\PC_Inpaint\weights:/models" `
-     --name inpaint-server `
-     rtmdet-inpaint-server:latest
-
-   # Linux/Mac
-   docker run --gpus all \
-     -p 5566:5566 \
-     -v "$(pwd)/InpaintServer/PC_Inpaint/weights:/models" \
-     --name inpaint-server \
-     rtmdet-inpaint-server:latest
-   ```
-
-### 4. Setup Unity Project
-
-1. Install Unity **6000.2.10f1** from [Unity Hub](https://unity.com/download)
-2. Open the project root in Unity Hub
-3. Let Unity resolve packages from `Packages/manifest.json`
-4. Open scene from `Assets/HMD_Inpaint/Scenes/`
-5. Configure XR headset and trackers in SteamVR
-6. Press Play to start
-
-> **Note**: Some Unity packages are fetched from Git URLs. Ensure your environment can access them.
-
-## Server Setup (Docker)
-
-### Prerequisites
-- Docker with NVIDIA GPU support ([nvidia-docker](https://github.com/NVIDIA/nvidia-docker))
-- Model weights prepared in `InpaintServer/PC_Inpaint/weights/`:
-  - `rtmdet-ins_s_arm_only_backbone.engine` (TensorRT engine)
-  - `rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/best_coco_segm_mAP_epoch_10.pth`
-
-### Build Docker Image
-```bash
-# From project root
-docker build -t rtmdet-inpaint-server:latest -f InpaintServer/docker/Dockerfile .
+# Start the server
+docker run --gpus all `
+  -p 5566:5566 `
+  -v "${PWD}\weights:/models" `
+  --name inpaint-server `
+  inpaint-server
 ```
 
-### Run Server Container
-```bash
-docker run --gpus all \
-  -p 5566:5566 \
-  -v "$(pwd)/InpaintServer/PC_Inpaint/weights:/models" \
-  --name inpaint-server \
-  rtmdet-inpaint-server:latest
+On successful import you will see:
+```
+Loaded image: inpaint-server:latest
 ```
 
-**Parameters:**
-- `--gpus all`: Enable GPU access for TensorRT inference
-- `-p 5566:5566`: Map container port to host (Unity connects to `localhost:5566`)
-- `-v`: Mount local weights directory to `/models` in container
-- `--name`: Container name for easy management
+### Step 4: Open the Unity Project
 
-**Container Management:**
-```bash
-# Stop server
-docker stop inpaint-server
+1. Install [Unity Hub](https://unity.com/download) and add Unity **6000.2.10f1**
+2. In Unity Hub → **Add project from disk** → select this repository folder
+3. Wait for Unity to resolve all packages (may take 5–10 minutes on first open)
+4. Open a scene from `Assets/HMD_Inpaint/Scenes/`
+5. Connect Meta Quest 3, Ultraleap IR170, and VIVE Trackers
+6. Press **Play**
 
-# Start existing container
-docker start inpaint-server
+---
 
-# View logs
-docker logs -f inpaint-server
+## Contact
 
-# Remove container
-docker rm inpaint-server
-```
-
-
-## Experiment Procedure
-
-For detailed experiment protocol, questionnaires, and data collection procedures, see:
-- 📄 [EXPERIMENT_PROCEDURE.md](EXPERIMENT_PROCEDURE.md)
-
-## Notes
-
-- **Model Weights**: Not included in Git repository. Download separately (see [Getting Started](#getting-started))
-- **Docker Image**: Build locally or pull from Docker Hub (if published)
-- **Hardware Requirements**: NVIDIA GPU required for TensorRT inference
-- **Unity Version**: Must use exactly `6000.2.10f1` for package compatibility
-
-## Citation
-
-If you use this project in your research, please cite:
-
-```bibtex
-@mastersthesis{yourname2026haptic,
-  title={Haptic Retargeting in AR with ML-based Inpainting},
-  author={Your Name},
-  year={2026},
-  school={Your University}
-}
-```
-
-## License
-
-This project is for academic research purposes.
-
+For questions or to request access to the Docker deployment package:  
+📧 [guypearce1015@gmail.com](mailto:guypearce1015@gmail.com)

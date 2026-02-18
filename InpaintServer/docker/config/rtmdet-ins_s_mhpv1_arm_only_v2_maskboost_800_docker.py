@@ -1,4 +1,4 @@
-_base_ = "./configs/rtmdet/rtmdet-ins_s_8xb32-300e_coco.py"
+_base_ = "/opt/conda/envs/rtm_inpaint/lib/python3.10/site-packages/mmdet/.mim/configs/rtmdet/rtmdet-ins_s_8xb32-300e_coco.py"
 
 data_root = "/datasets/LV-MHP-v1_COCO_ARM_ONLY/"
 class_names = ("arm",)
