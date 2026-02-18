@@ -31,10 +31,7 @@ Haptic-Retargeting-in-AR-MLInpaint/
 ├── InpaintServer/
 │   ├── RTMDet_Realtime/            # TCP inpainting server
 │   ├── PC_Inpaint/                 # RTMDet models, TRT/ONNX utilities
-│   └── docker/                     # Dockerfile and build configs
-├── ProjectSettings/
-├── Packages/
-└── EXPERIMENT_PROCEDURE.md
+│   └── docker/                     # Dockerfile and build 
 ```
 
 > [!IMPORTANT]
@@ -57,10 +54,9 @@ The package contains:
 docker-deployment/
 ├── inpaint-server.tar          # Docker image (~11 GB)
 ├── weights/                    # Model weights (~575 MB)
-│   ├── rtmdet-ins_s_arm_only_backbone.engine
-│   └── rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/
-│       └── best_coco_segm_mAP_epoch_10.pth
-└── README.md
+    ├── rtmdet-ins_s_arm_only_backbone.engine
+    └── rtmdet-ins_s_mhpv1_arm_only_v2_maskboost_800/
+        └── best_coco_segm_mAP_epoch_10.pth
 ```
 
 ### Step 2: Install Docker Desktop
